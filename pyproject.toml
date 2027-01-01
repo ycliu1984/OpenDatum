@@ -71,6 +71,7 @@ packages = [
     "opendatum.cache",
     "opendatum.cad",
     "opendatum.graphrag",
+    "opendatum.mbom",
     "opendatum.reporting",
     "opendatum.review",
 ]
