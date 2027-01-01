@@ -7,6 +7,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+import opendatum.bom.models  # noqa: F401  # Register PLM BOM models for autogenerate
 import opendatum.cache.models  # noqa: F401  # Register ORM models for autogenerate
 from opendatum.config import get_settings
 from opendatum.db import Base, is_sqlite_url

@@ -1,0 +1,114 @@
+[
+  {
+    "item_id": "ASM-ARM-101",
+    "name": "Open 6-DOF Desktop Robotic Arm",
+    "category": "top_assembly",
+    "supplier_id": null,
+    "acl_level": "public"
+  },
+  {
+    "item_id": "ASM-EXO-100",
+    "name": "Modular Assistive Exoskeleton Unit",
+    "category": "top_assembly",
+    "supplier_id": null,
+    "acl_level": "public"
+  },
+  {
+    "item_id": "ASM-ARM-BASE",
+    "name": "Arm Base Turret Sub-Assembly",
+    "category": "sub_assembly",
+    "supplier_id": null,
+    "acl_level": "public"
+  },
+  {
+    "item_id": "ASM-ARM-JNT",
+    "name": "Rotary Actuator Joint Module",
+    "category": "sub_assembly",
+    "supplier_id": null,
+    "acl_level": "public"
+  },
+  {
+    "item_id": "ASM-ARM-GRIP",
+    "name": "Parallel Two-Finger Gripper",
+    "category": "sub_assembly",
+    "supplier_id": null,
+    "acl_level": "public"
+  },
+  {
+    "item_id": "ASM-EXO-HIP",
+    "name": "Exoskeleton Hip Actuator Module",
+    "category": "sub_assembly",
+    "supplier_id": null,
+    "acl_level": "public"
+  },
+  {
+    "item_id": "ASM-EXO-KNEE",
+    "name": "Exoskeleton Knee Linkage Module",
+    "category": "sub_assembly",
+    "supplier_id": null,
+    "acl_level": "public"
+  },
+  {
+    "item_id": "ASM-CTRL-BOX",
+    "name": "Unified Motor Controller Enclosure",
+    "category": "sub_assembly",
+    "supplier_id": null,
+    "acl_level": "public"
+  },
+  {
+    "item_id": "ASM-SEC-FW",
+    "name": "Restricted Torque-Control Sensor Pack",
+    "category": "sub_assembly",
+    "supplier_id": "SUP-004",
+    "acl_level": "restricted"
+  },
+  {
+    "item_id": "PRT-LNK-UPPER",
+    "name": "CNC Aluminum Upper Arm Link 220mm",
+    "category": "machined",
+    "supplier_id": "SUP-001",
+    "acl_level": "public"
+  },
+  {
+    "item_id": "PRT-BRG-608ZZ",
+    "name": "608ZZ Deep Groove Ball Bearing 8x22x7mm",
+    "category": "cots_mechanical",
+    "supplier_id": "SUP-002",
+    "acl_level": "public"
+  },
+  {
+    "item_id": "PRT-FST-M3X12",
+    "name": "ISO 4762 M3x12 Socket Head Cap Screw SS304",
+    "category": "fastener",
+    "supplier_id": "SUP-002",
+    "acl_level": "public"
+  },
+  {
+    "item_id": "PRT-SRV-BUS01",
+    "name": "Serial Bus Smart Servo Actuator 25kg-cm",
+    "category": "actuator",
+    "supplier_id": "SUP-003",
+    "acl_level": "public"
+  },
+  {
+    "item_id": "PRT-MCU-CTRL",
+    "name": "ARM Cortex-M7 Motor Control PCBA",
+    "category": "electronics",
+    "supplier_id": "SUP-004",
+    "acl_level": "public"
+  },
+  {
+    "item_id": "PRT-CBL-HARN",
+    "name": "Shielded CAN-Bus Wiring Harness 600mm",
+    "category": "harness",
+    "supplier_id": "SUP-001",
+    "acl_level": "public"
+  },
+  {
+    "item_id": "PRT-STR-CARBON",
+    "name": "Carbon Fiber Thigh Strut Tube 340mm",
+    "category": "composite",
+    "supplier_id": "SUP-001",
+    "acl_level": "public"
+  }
+]

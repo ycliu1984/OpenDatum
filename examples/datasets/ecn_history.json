@@ -3,12 +3,18 @@
     "ecn_id": "ECN-2026-001",
     "date": "2026-04-12",
     "title": "Upgrade MCU Control PCBA to Rev B for CAN-FD EMI Compliance",
-    "target_part_id": "PRT-MCU-CTRL",
-    "from_rev": "A",
-    "to_rev": "B",
+    "target_item_id": "PRT-MCU-CTRL",
+    "from_rev": "A.1",
+    "to_rev": "B.1",
     "status": "Implemented",
     "reason": "Failed radiated emission margin at 120MHz during joint load testing.",
     "unit_cost_delta_usd": 4.5,
+    "impact_chain": [
+      "PRT-MCU-CTRL",
+      "ASM-CTRL-BOX",
+      "ASM-ARM-101",
+      "ASM-EXO-100"
+    ],
     "affected_top_assemblies": [
       "ASM-ARM-101",
       "ASM-EXO-100"
@@ -19,12 +25,16 @@
     "ecn_id": "ECN-2026-002",
     "date": "2026-07-03",
     "title": "Increase Rotary Joint Fastener Count from 4 to 6 for Peak Torque",
-    "target_part_id": "ASM-ARM-JNT",
-    "from_rev": "A",
-    "to_rev": "B",
+    "target_item_id": "ASM-ARM-JNT",
+    "from_rev": "A.1",
+    "to_rev": "B.1",
     "status": "Implemented",
     "reason": "Prevent flange slip under 2.5x emergency stop deceleration.",
     "unit_cost_delta_usd": 0.24,
+    "impact_chain": [
+      "ASM-ARM-JNT",
+      "ASM-ARM-101"
+    ],
     "affected_top_assemblies": [
       "ASM-ARM-101"
     ],
@@ -34,12 +44,21 @@
     "ecn_id": "ECN-2026-003",
     "date": "2026-10-19",
     "title": "Evaluate Dual-Source Alternative for 608ZZ Bearing",
-    "target_part_id": "PRT-BRG-608ZZ",
-    "from_rev": "A",
-    "to_rev": "A",
+    "target_item_id": "PRT-BRG-608ZZ",
+    "from_rev": "A.1",
+    "to_rev": "A.2",
     "status": "Open",
     "reason": "High Where-Used blast radius across 4 sub-assemblies in 2 product lines.",
     "unit_cost_delta_usd": -0.15,
+    "impact_chain": [
+      "PRT-BRG-608ZZ",
+      "ASM-ARM-BASE",
+      "ASM-ARM-JNT",
+      "ASM-EXO-HIP",
+      "ASM-EXO-KNEE",
+      "ASM-ARM-101",
+      "ASM-EXO-100"
+    ],
     "affected_top_assemblies": [
       "ASM-ARM-101",
       "ASM-EXO-100"
