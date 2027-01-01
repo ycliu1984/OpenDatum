@@ -69,6 +69,7 @@ packages = [
     "opendatum.blueprint",
     "opendatum.bom",
     "opendatum.cache",
+    "opendatum.cad",
     "opendatum.graphrag",
     "opendatum.reporting",
     "opendatum.review",

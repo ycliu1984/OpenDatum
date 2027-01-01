@@ -1,0 +1,77 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('OpenDatum synthetic ASM-EXO-100 CAD assembly fixture'),'2;1');
+FILE_NAME('asm_exo_100.step','2026-01-01T00:00:00',('OpenDatum'),('OpenDatum'),'Synthetic STEP AP214','OpenDatum','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
+ENDSEC;
+DATA;
+/* Application context boilerplate */
+#1 = APPLICATION_CONTEXT('automotive design');
+#2 = PRODUCT_CONTEXT('',#1,'mechanical');
+#3 = PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');
+
+/* Products matching ASM-EXO-100 EBOM (ASM-SEC-FW deliberately omitted as missing 3D BOM part) */
+#10 = PRODUCT('ASM-EXO-100','OpenExo Lower-Body Exoskeleton','Top-level assembly',(#2));
+#11 = PRODUCT_DEFINITION_FORMATION('A','',#10);
+#12 = PRODUCT_DEFINITION('design','',#11,#3);
+
+#20 = PRODUCT('ASM-EXO-HIP','Hip Actuator Subassembly','',(#2));
+#21 = PRODUCT_DEFINITION_FORMATION('A','',#20);
+#22 = PRODUCT_DEFINITION('design','',#21,#3);
+
+#30 = PRODUCT('ASM-EXO-KNEE','Knee Joint Subassembly','',(#2));
+#31 = PRODUCT_DEFINITION_FORMATION('A','',#30);
+#32 = PRODUCT_DEFINITION('design','',#31,#3);
+
+/* Lowercase + -REV suffix to exercise normalized matching against PRT-STR-CARBON */
+#40 = PRODUCT('prt-str-carbon-rev','Carbon Fiber Leg Strut','',(#2));
+#41 = PRODUCT_DEFINITION_FORMATION('A','',#40);
+#42 = PRODUCT_DEFINITION('design','',#41,#3);
+
+#50 = PRODUCT('ASM-CTRL-BOX','Main Controller Enclosure','',(#2));
+#51 = PRODUCT_DEFINITION_FORMATION('B','',#50);
+#52 = PRODUCT_DEFINITION('design','',#51,#3);
+
+#60 = PRODUCT('PRT-BRG-608ZZ','608ZZ Ball Bearing','',(#2));
+#61 = PRODUCT_DEFINITION_FORMATION('A','',#60);
+#62 = PRODUCT_DEFINITION('design','',#61,#3);
+
+#70 = PRODUCT('PRT-FST-M3X12','M3x12 Socket Head Cap Screw','',(#2));
+#71 = PRODUCT_DEFINITION_FORMATION('A','',#70);
+#72 = PRODUCT_DEFINITION('design','',#71,#3);
+
+/* Whitespace + _REV suffix to exercise normalized matching against PRT-CBL-HARN */
+#80 = PRODUCT(' PRT-CBL-HARN_REV ','Motor Control Cable Harness','',(#2));
+#81 = PRODUCT_DEFINITION_FORMATION('A','',#80);
+#82 = PRODUCT_DEFINITION('design','',#81,#3);
+
+#90 = PRODUCT('PRT-MCU-CTRL','Main Control PCB','',(#2));
+#91 = PRODUCT_DEFINITION_FORMATION('B','',#90);
+#92 = PRODUCT_DEFINITION('design','',#91,#3);
+
+/* Deliberate orphan 3D part present in CAD but absent from ASM-EXO-100 EBOM */
+#95 = PRODUCT('PRT-CAD-JIG-999','Temporary Assembly Alignment Jig','',(#2));
+#96 = PRODUCT_DEFINITION_FORMATION('A','',#95);
+#97 = PRODUCT_DEFINITION('design','',#96,#3);
+
+/* Top-level assembly occurrences under ASM-EXO-100 */
+#101 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-101','Hip Actuator Subassembly','',#12,#22,$);
+#102 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-102','Knee Joint Subassembly','',#12,#32,$);
+#103 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-103','Carbon Fiber Leg Strut','',#12,#42,$);
+#104 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-104','Main Controller Enclosure','',#12,#52,$);
+#105 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-105','Temporary Assembly Alignment Jig','',#12,#97,$);
+
+/* Subassembly occurrences under ASM-EXO-HIP */
+#201 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-201','Hip 608ZZ Bearing','',#22,#62,$);
+#202 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-202','Hip M3x12 Fastener','',#22,#72,$);
+
+/* Subassembly occurrences under ASM-EXO-KNEE */
+#301 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-301','Knee 608ZZ Bearing','',#32,#62,$);
+#302 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-302','Knee Cable Harness','',#32,#82,$);
+
+/* Subassembly occurrences under ASM-CTRL-BOX */
+#401 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-401','Main Control PCB','',#52,#92,$);
+#402 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-402','Controller Cable Harness','',#52,#82,$);
+#403 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-403','Controller M3x12 Fastener','',#52,#72,$);
+ENDSEC;
+END-ISO-10303-21;
