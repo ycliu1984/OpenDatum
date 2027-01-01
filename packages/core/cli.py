@@ -18,6 +18,9 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
+from opendatum.benchmark.charts import render_benchmark_markdown, render_benchmark_svg
+from opendatum.benchmark.evaluator import DEFAULT_GOLDEN_PATH, run_full_benchmark
+from opendatum.benchmark.naive_rag import DEFAULT_TOP_K
 from opendatum.blueprint.deterministic_guard import DeterministicBlueprintGuard
 from opendatum.blueprint.extractor import BlueprintExtractor
 from opendatum.blueprint.ingest import DEFAULT_DPI, ingest_pdf
@@ -640,6 +643,35 @@ def _cmd_ecn_impact(args: argparse.Namespace) -> dict[str, Any]:
         engine.dispose()
 
 
+def _cmd_benchmark_run(args: argparse.Namespace) -> dict[str, Any]:
+    golden_path = Path(args.golden) if args.golden else DEFAULT_GOLDEN_PATH
+    if not golden_path.is_file():
+        raise FileNotFoundError(f"Golden benchmark dataset not found: {golden_path}")
+    summary = run_full_benchmark(golden_path=golden_path, top_k=args.top_k)
+    payload: dict[str, Any] = {
+        "ok": True,
+        "command": "benchmark run",
+        "summary": summary.model_dump(mode="json"),
+    }
+    if args.out_dir:
+        out_dir = Path(args.out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        summary_path = out_dir / "summary.json"
+        md_path = out_dir / "benchmark_report.md"
+        svg_path = out_dir / "rag_vs_graphrag.svg"
+        summary_path.write_bytes(
+            (json.dumps(summary.model_dump(mode="json"), indent=2) + "\n").encode("utf-8")
+        )
+        md_path.write_bytes(render_benchmark_markdown(summary).encode("utf-8"))
+        svg_path.write_bytes(render_benchmark_svg(summary).encode("utf-8"))
+        payload["artifacts"] = {
+            "summary_json": summary_path.as_posix(),
+            "benchmark_report_md": md_path.as_posix(),
+            "chart_svg": svg_path.as_posix(),
+        }
+    return payload
+
+
 # --------------------------------------------------------------------------- parser construction
 def _add_common_flags(parser: argparse.ArgumentParser, *, is_root: bool) -> None:
     parser.add_argument(
@@ -840,6 +872,35 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_impact.set_defaults(handler=_cmd_ecn_impact)
 
+    # ---- benchmark ----
+    bench_parser = top.add_parser(
+        "benchmark", help="Offline 30-question PLM benchmark (Naive Chunk-RAG vs GraphRAG)."
+    )
+    _add_common_flags(bench_parser, is_root=False)
+    bench_sub = bench_parser.add_subparsers(dest="benchmark_cmd", required=True)
+
+    p_bench_run = bench_sub.add_parser(
+        "run", help="Run the 30-question offline benchmark and optionally export artifacts."
+    )
+    _add_common_flags(p_bench_run, is_root=False)
+    p_bench_run.add_argument(
+        "--golden",
+        default=None,
+        help="Optional path to golden_30.json (defaults to benchmarks/golden_30.json).",
+    )
+    p_bench_run.add_argument(
+        "--top-k",
+        type=int,
+        default=DEFAULT_TOP_K,
+        help=f"Top-K chunks retrieved by Naive Chunk-RAG baseline (default {DEFAULT_TOP_K}).",
+    )
+    p_bench_run.add_argument(
+        "--out-dir",
+        default=None,
+        help="Optional directory to write summary.json, benchmark_report.md, and SVG chart.",
+    )
+    p_bench_run.set_defaults(handler=_cmd_benchmark_run)
+
     return parser
 
 
@@ -881,6 +942,20 @@ def _print_result(payload: dict[str, Any], *, as_json: bool) -> None:
                 f"  {rep['pin_a']} vs {rep['pin_b']} | "
                 f"identical={rep['identical']} | diffs={len(rep['items'])}"
             )
+    elif "summary" in payload:
+        s = payload["summary"]
+        nr = s["naive_rag"]
+        gr = s["graphrag"]
+        print(
+            f"  Naive Chunk-RAG (Top-{s['top_k']}): recall={nr['multi_hop_recall']:.1%}, "
+            f"exact={nr['exact_accuracy']:.1%}, acl={nr['acl_compliance_rate']:.1%}, "
+            f"violation={nr['hallucination_or_violation_rate']:.1%}"
+        )
+        print(
+            f"  OpenDatum GraphRAG:       recall={gr['multi_hop_recall']:.1%}, "
+            f"exact={gr['exact_accuracy']:.1%}, acl={gr['acl_compliance_rate']:.1%}, "
+            f"violation={gr['hallucination_or_violation_rate']:.1%}"
+        )
     elif "result" in payload:
         print(f"  result: {json.dumps(payload['result'], ensure_ascii=False)}")
     else:

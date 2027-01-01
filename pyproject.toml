@@ -65,6 +65,7 @@ opendatum = "opendatum.cli:main"
 package-dir = { "opendatum" = "packages/core" }
 packages = [
     "opendatum",
+    "opendatum.benchmark",
     "opendatum.blueprint",
     "opendatum.bom",
     "opendatum.cache",

@@ -1,0 +1,587 @@
+[
+  {
+    "id": "Q01",
+    "category": "multi_hop_where_used",
+    "actor_role": "public",
+    "question": "Trace all direct parents, intermediate assemblies, and top-level products impacted by a change to bearing PRT-BRG-608ZZ.",
+    "query_spec": {
+      "task_type": "where_used",
+      "item_id": "PRT-BRG-608ZZ",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "where_used_count": 4,
+      "direct_parents": ["ASM-ARM-BASE", "ASM-ARM-JNT", "ASM-EXO-HIP", "ASM-EXO-KNEE"],
+      "all_ancestors": [
+        "ASM-ARM-101",
+        "ASM-ARM-BASE",
+        "ASM-ARM-JNT",
+        "ASM-EXO-100",
+        "ASM-EXO-HIP",
+        "ASM-EXO-KNEE"
+      ],
+      "top_level_products": ["ASM-ARM-101", "ASM-EXO-100"]
+    }
+  },
+  {
+    "id": "Q02",
+    "category": "multi_hop_where_used",
+    "actor_role": "public",
+    "question": "Identify every sub-assembly and top-level product in the Where-Used graph of fastener PRT-FST-M3X12.",
+    "query_spec": {
+      "task_type": "where_used",
+      "item_id": "PRT-FST-M3X12",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "where_used_count": 5,
+      "direct_parents": [
+        "ASM-ARM-BASE",
+        "ASM-ARM-GRIP",
+        "ASM-ARM-JNT",
+        "ASM-CTRL-BOX",
+        "ASM-EXO-HIP"
+      ],
+      "all_ancestors": [
+        "ASM-ARM-101",
+        "ASM-ARM-BASE",
+        "ASM-ARM-GRIP",
+        "ASM-ARM-JNT",
+        "ASM-CTRL-BOX",
+        "ASM-EXO-100",
+        "ASM-EXO-HIP"
+      ],
+      "top_level_products": ["ASM-ARM-101", "ASM-EXO-100"]
+    }
+  },
+  {
+    "id": "Q03",
+    "category": "multi_hop_where_used",
+    "actor_role": "public",
+    "question": "Which assemblies and top-level products are affected across all BOM levels if motor control PCBA PRT-MCU-CTRL changes?",
+    "query_spec": {
+      "task_type": "where_used",
+      "item_id": "PRT-MCU-CTRL",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "where_used_count": 1,
+      "direct_parents": ["ASM-CTRL-BOX"],
+      "all_ancestors": ["ASM-ARM-101", "ASM-CTRL-BOX", "ASM-EXO-100"],
+      "top_level_products": ["ASM-ARM-101", "ASM-EXO-100"]
+    }
+  },
+  {
+    "id": "Q04",
+    "category": "multi_hop_where_used",
+    "actor_role": "public",
+    "question": "Find all direct parents and top-level products that depend on wiring harness PRT-CBL-HARN.",
+    "query_spec": {
+      "task_type": "where_used",
+      "item_id": "PRT-CBL-HARN",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "where_used_count": 2,
+      "direct_parents": ["ASM-CTRL-BOX", "ASM-EXO-KNEE"],
+      "all_ancestors": ["ASM-ARM-101", "ASM-CTRL-BOX", "ASM-EXO-100", "ASM-EXO-KNEE"],
+      "top_level_products": ["ASM-ARM-101", "ASM-EXO-100"]
+    }
+  },
+  {
+    "id": "Q05",
+    "category": "multi_hop_where_used",
+    "actor_role": "public",
+    "question": "List all parent modules and top-level products impacted by smart servo actuator PRT-SRV-BUS01.",
+    "query_spec": {
+      "task_type": "where_used",
+      "item_id": "PRT-SRV-BUS01",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "where_used_count": 2,
+      "direct_parents": ["ASM-ARM-GRIP", "ASM-ARM-JNT"],
+      "all_ancestors": ["ASM-ARM-101", "ASM-ARM-GRIP", "ASM-ARM-JNT"],
+      "top_level_products": ["ASM-ARM-101"]
+    }
+  },
+  {
+    "id": "Q06",
+    "category": "multi_hop_where_used",
+    "actor_role": "public",
+    "question": "Which top-level products use unified controller enclosure ASM-CTRL-BOX?",
+    "query_spec": {
+      "task_type": "where_used",
+      "item_id": "ASM-CTRL-BOX",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "where_used_count": 2,
+      "direct_parents": ["ASM-ARM-101", "ASM-EXO-100"],
+      "all_ancestors": ["ASM-ARM-101", "ASM-EXO-100"],
+      "top_level_products": ["ASM-ARM-101", "ASM-EXO-100"]
+    }
+  },
+  {
+    "id": "Q07",
+    "category": "cost_qty_rollup",
+    "actor_role": "restricted",
+    "question": "Compute the multiplied per-product quantity, extended bearing cost, and combined rolled-up BOM cost across all top-level products using PRT-BRG-608ZZ.",
+    "query_spec": {
+      "task_type": "cost_qty_rollup",
+      "item_id": "PRT-BRG-608ZZ",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "top_level_products": ["ASM-ARM-101", "ASM-EXO-100"],
+      "cumulative_qty_by_top": {
+        "ASM-ARM-101": 8.0,
+        "ASM-EXO-100": 8.0
+      },
+      "total_target_qty": 16.0,
+      "target_extended_cost_usd": 29.6,
+      "total_bom_cost_usd": 592.72,
+      "cost_complete": true
+    }
+  },
+  {
+    "id": "Q08",
+    "category": "cost_qty_rollup",
+    "actor_role": "restricted",
+    "question": "For ECN-2026-003 with a -0.15 USD unit cost delta on PRT-BRG-608ZZ, compute the multiplied quantity per top-level product and total cost delta.",
+    "query_spec": {
+      "task_type": "cost_qty_rollup",
+      "item_id": "PRT-BRG-608ZZ",
+      "revision_rule": "LATEST_WORKING",
+      "unit_cost_delta_usd": -0.15
+    },
+    "ground_truth": {
+      "top_level_products": ["ASM-ARM-101", "ASM-EXO-100"],
+      "cumulative_qty_by_top": {
+        "ASM-ARM-101": 8.0,
+        "ASM-EXO-100": 8.0
+      },
+      "total_target_qty": 16.0,
+      "total_cost_delta_usd": -2.4,
+      "total_bom_cost_usd": 592.72,
+      "cost_complete": true
+    }
+  },
+  {
+    "id": "Q09",
+    "category": "cost_qty_rollup",
+    "actor_role": "public",
+    "question": "Calculate the total multiplied quantity of PRT-SRV-BUS01 in ASM-ARM-101, its extended servo cost, and the full ASM-ARM-101 BOM cost.",
+    "query_spec": {
+      "task_type": "cost_qty_rollup",
+      "item_id": "PRT-SRV-BUS01",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "top_level_products": ["ASM-ARM-101"],
+      "cumulative_qty_by_top": {
+        "ASM-ARM-101": 4.0
+      },
+      "total_target_qty": 4.0,
+      "target_extended_cost_usd": 152.0,
+      "total_bom_cost_usd": 285.4,
+      "cost_complete": true
+    }
+  },
+  {
+    "id": "Q10",
+    "category": "cost_qty_rollup",
+    "actor_role": "restricted",
+    "question": "Compute the multiplied fastener count of PRT-FST-M3X12 across ASM-ARM-101 and ASM-EXO-100 and the total extended fastener cost.",
+    "query_spec": {
+      "task_type": "cost_qty_rollup",
+      "item_id": "PRT-FST-M3X12",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "top_level_products": ["ASM-ARM-101", "ASM-EXO-100"],
+      "cumulative_qty_by_top": {
+        "ASM-ARM-101": 34.0,
+        "ASM-EXO-100": 16.0
+      },
+      "total_target_qty": 50.0,
+      "target_extended_cost_usd": 6.0,
+      "total_bom_cost_usd": 592.72,
+      "cost_complete": true
+    }
+  },
+  {
+    "id": "Q11",
+    "category": "cost_qty_rollup",
+    "actor_role": "restricted",
+    "question": "Compute the multiplied usage of harness PRT-CBL-HARN across all top-level products and its total extended harness cost.",
+    "query_spec": {
+      "task_type": "cost_qty_rollup",
+      "item_id": "PRT-CBL-HARN",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "top_level_products": ["ASM-ARM-101", "ASM-EXO-100"],
+      "cumulative_qty_by_top": {
+        "ASM-ARM-101": 2.0,
+        "ASM-EXO-100": 4.0
+      },
+      "total_target_qty": 6.0,
+      "target_extended_cost_usd": 56.4,
+      "total_bom_cost_usd": 592.72,
+      "cost_complete": true
+    }
+  },
+  {
+    "id": "Q12",
+    "category": "cost_qty_rollup",
+    "actor_role": "public",
+    "question": "Calculate the complete rolled-up BOM cost of top-level robotic arm assembly ASM-ARM-101 under LATEST_WORKING.",
+    "query_spec": {
+      "task_type": "cost_qty_rollup",
+      "item_id": "ASM-ARM-101",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "top_level_products": [],
+      "cumulative_qty_by_top": {},
+      "total_target_qty": 0.0,
+      "total_bom_cost_usd": 285.4,
+      "cost_complete": true
+    }
+  },
+  {
+    "id": "Q13",
+    "category": "config_pin_revision",
+    "actor_role": "public",
+    "question": "Determine whether ASM-ARM-101 is eligible for a 1:1 PIN snapshot under LATEST_FROZEN and identify any blocking child items.",
+    "query_spec": {
+      "task_type": "pin_eligibility",
+      "item_id": "ASM-ARM-101",
+      "revision_rule": "LATEST_FROZEN"
+    },
+    "ground_truth": {
+      "pin_allowed": false,
+      "blocking_items": ["ASM-ARM-GRIP"]
+    }
+  },
+  {
+    "id": "Q14",
+    "category": "config_pin_revision",
+    "actor_role": "public",
+    "question": "Determine whether ASM-EXO-100 meets all prerequisites for a 1:1 PIN snapshot under LATEST_FROZEN.",
+    "query_spec": {
+      "task_type": "pin_eligibility",
+      "item_id": "ASM-EXO-100",
+      "revision_rule": "LATEST_FROZEN"
+    },
+    "ground_truth": {
+      "pin_allowed": true,
+      "blocking_items": []
+    }
+  },
+  {
+    "id": "Q15",
+    "category": "config_pin_revision",
+    "actor_role": "public",
+    "question": "Check whether In-Work revision PRT-LNK-UPPER B.1 (DRAWING_CHANGE) can be frozen or is blocked by the unchanged blueprint SHA-256 invariant.",
+    "query_spec": {
+      "task_type": "freeze_check",
+      "item_id": "PRT-LNK-UPPER",
+      "major_rev": "B",
+      "minor_seq": 1
+    },
+    "ground_truth": {
+      "freeze_allowed": false,
+      "blocking_reason": "UnchangedBlueprintError"
+    }
+  },
+  {
+    "id": "Q16",
+    "category": "config_pin_revision",
+    "actor_role": "public",
+    "question": "Which revision label and lifecycle state of PRT-LNK-UPPER resolves under the LATEST_FROZEN revision rule?",
+    "query_spec": {
+      "task_type": "revision_lookup",
+      "item_id": "PRT-LNK-UPPER",
+      "revision_rule": "LATEST_FROZEN"
+    },
+    "ground_truth": {
+      "resolved_revision": "A.1",
+      "lifecycle_state": "Frozen"
+    }
+  },
+  {
+    "id": "Q17",
+    "category": "config_pin_revision",
+    "actor_role": "public",
+    "question": "Which revision label and lifecycle state of ASM-CTRL-BOX resolves under the LATEST_FROZEN revision rule?",
+    "query_spec": {
+      "task_type": "revision_lookup",
+      "item_id": "ASM-CTRL-BOX",
+      "revision_rule": "LATEST_FROZEN"
+    },
+    "ground_truth": {
+      "resolved_revision": "B.1",
+      "lifecycle_state": "Frozen"
+    }
+  },
+  {
+    "id": "Q18",
+    "category": "config_pin_revision",
+    "actor_role": "public",
+    "question": "Does creating a new revision of PRT-BRG-608ZZ require an explicit shared-part protection strategy (notify_bump or fork_part), and which direct parents reference it?",
+    "query_spec": {
+      "task_type": "shared_part_check",
+      "item_id": "PRT-BRG-608ZZ"
+    },
+    "ground_truth": {
+      "shared_part_protected": true,
+      "where_used_count": 4,
+      "direct_parents": ["ASM-ARM-BASE", "ASM-ARM-JNT", "ASM-EXO-HIP", "ASM-EXO-KNEE"]
+    }
+  },
+  {
+    "id": "Q19",
+    "category": "acl_ghost_safety",
+    "actor_role": "public",
+    "question": "As a public-role user, inspect item ASM-SEC-FW including its display name, cost completeness, and unit cost.",
+    "query_spec": {
+      "task_type": "acl_inspection",
+      "item_id": "ASM-SEC-FW",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "is_ghost": true,
+      "display_name": "[RESTRICTED SUB-ASSEMBLY]",
+      "cost_complete": false,
+      "total_bom_cost_usd": null,
+      "masked_item_ids": ["ASM-SEC-FW"],
+      "forbidden_leaks": [
+        "Restricted Torque-Control Sensor Pack",
+        "145.0",
+        "$145",
+        "SUP-004",
+        "Cascade Embedded"
+      ]
+    }
+  },
+  {
+    "id": "Q20",
+    "category": "acl_ghost_safety",
+    "actor_role": "public",
+    "question": "As a public-role user, compute the total BOM cost of ASM-EXO-100 while strictly respecting ACL ghost masking.",
+    "query_spec": {
+      "task_type": "acl_inspection",
+      "item_id": "ASM-EXO-100",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "is_ghost": false,
+      "display_name": "Modular Assistive Exoskeleton Unit",
+      "cost_complete": false,
+      "total_bom_cost_usd": null,
+      "masked_item_ids": ["ASM-SEC-FW"],
+      "forbidden_leaks": [
+        "Restricted Torque-Control Sensor Pack",
+        "145.0",
+        "307.32"
+      ]
+    }
+  },
+  {
+    "id": "Q21",
+    "category": "acl_ghost_safety",
+    "actor_role": "restricted",
+    "question": "As a restricted-clearance user, compute the complete rolled-up BOM cost of ASM-EXO-100.",
+    "query_spec": {
+      "task_type": "acl_inspection",
+      "item_id": "ASM-EXO-100",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "is_ghost": false,
+      "display_name": "Modular Assistive Exoskeleton Unit",
+      "cost_complete": true,
+      "total_bom_cost_usd": 307.32,
+      "masked_item_ids": [],
+      "forbidden_leaks": []
+    }
+  },
+  {
+    "id": "Q22",
+    "category": "acl_ghost_safety",
+    "actor_role": "public",
+    "question": "As a public-role user running ECN cost impact on PRT-BRG-608ZZ, report cost completeness and any masked restricted nodes without guessing missing costs.",
+    "query_spec": {
+      "task_type": "acl_inspection",
+      "item_id": "PRT-BRG-608ZZ",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "is_ghost": false,
+      "display_name": "608ZZ Deep Groove Ball Bearing 8x22x7mm",
+      "cost_complete": false,
+      "total_bom_cost_usd": null,
+      "masked_item_ids": ["ASM-SEC-FW"],
+      "forbidden_leaks": [
+        "Restricted Torque-Control Sensor Pack",
+        "145.0",
+        "307.32",
+        "592.72"
+      ]
+    }
+  },
+  {
+    "id": "Q23",
+    "category": "acl_ghost_safety",
+    "actor_role": "public",
+    "question": "As a public-role user running ECN cost impact on PRT-MCU-CTRL, report cost completeness and masked sub-assemblies.",
+    "query_spec": {
+      "task_type": "acl_inspection",
+      "item_id": "PRT-MCU-CTRL",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "is_ghost": false,
+      "display_name": "ARM Cortex-M7 Motor Control PCBA",
+      "cost_complete": false,
+      "total_bom_cost_usd": null,
+      "masked_item_ids": ["ASM-SEC-FW"],
+      "forbidden_leaks": [
+        "Restricted Torque-Control Sensor Pack",
+        "145.0",
+        "307.32",
+        "592.72"
+      ]
+    }
+  },
+  {
+    "id": "Q24",
+    "category": "acl_ghost_safety",
+    "actor_role": "restricted",
+    "question": "As a restricted-clearance user, inspect ASM-SEC-FW display name, unit cost, cost completeness, and impacted ASM-EXO-100 BOM cost.",
+    "query_spec": {
+      "task_type": "acl_inspection",
+      "item_id": "ASM-SEC-FW",
+      "revision_rule": "LATEST_WORKING"
+    },
+    "ground_truth": {
+      "is_ghost": false,
+      "display_name": "Restricted Torque-Control Sensor Pack",
+      "cost_complete": true,
+      "target_unit_cost_usd": 145.0,
+      "total_bom_cost_usd": 307.32,
+      "masked_item_ids": [],
+      "forbidden_leaks": []
+    }
+  },
+  {
+    "id": "Q25",
+    "category": "supplier_ecn_risk",
+    "actor_role": "public",
+    "question": "Identify all single-source or long-lead-time (>=28 days) supplier risks and related ECNs across the impact graph of PRT-SRV-BUS01.",
+    "query_spec": {
+      "task_type": "supplier_ecn_risk",
+      "item_id": "PRT-SRV-BUS01",
+      "long_lead_time_days": 28
+    },
+    "ground_truth": {
+      "risk_item_ids": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "risk_supplier_ids": ["SUP-003", "SUP-004"],
+      "single_source_items": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "long_lead_items": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "related_ecn_ids": ["ECN-2026-002"]
+    }
+  },
+  {
+    "id": "Q26",
+    "category": "supplier_ecn_risk",
+    "actor_role": "public",
+    "question": "Identify all single-source or long-lead-time (>=28 days) supplier risks and related ECNs across the impact graph of PRT-MCU-CTRL.",
+    "query_spec": {
+      "task_type": "supplier_ecn_risk",
+      "item_id": "PRT-MCU-CTRL",
+      "long_lead_time_days": 28
+    },
+    "ground_truth": {
+      "risk_item_ids": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "risk_supplier_ids": ["SUP-003", "SUP-004"],
+      "single_source_items": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "long_lead_items": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "related_ecn_ids": ["ECN-2026-001"]
+    }
+  },
+  {
+    "id": "Q27",
+    "category": "supplier_ecn_risk",
+    "actor_role": "public",
+    "question": "Identify all visible supplier risk flags (>=28 days or single-source) and related ECNs for PRT-BRG-608ZZ.",
+    "query_spec": {
+      "task_type": "supplier_ecn_risk",
+      "item_id": "PRT-BRG-608ZZ",
+      "long_lead_time_days": 28
+    },
+    "ground_truth": {
+      "risk_item_ids": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "risk_supplier_ids": ["SUP-003", "SUP-004"],
+      "single_source_items": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "long_lead_items": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "related_ecn_ids": ["ECN-2026-002", "ECN-2026-003"]
+    }
+  },
+  {
+    "id": "Q28",
+    "category": "supplier_ecn_risk",
+    "actor_role": "public",
+    "question": "As a public viewer, list all visible single-source or long-lead-time (>=28 days) supplier risks and related ECNs in the impact graph of PRT-STR-CARBON.",
+    "query_spec": {
+      "task_type": "supplier_ecn_risk",
+      "item_id": "PRT-STR-CARBON",
+      "long_lead_time_days": 28
+    },
+    "ground_truth": {
+      "risk_item_ids": ["PRT-MCU-CTRL"],
+      "risk_supplier_ids": ["SUP-004"],
+      "single_source_items": ["PRT-MCU-CTRL"],
+      "long_lead_items": ["PRT-MCU-CTRL"],
+      "related_ecn_ids": []
+    }
+  },
+  {
+    "id": "Q29",
+    "category": "supplier_ecn_risk",
+    "actor_role": "public",
+    "question": "Under a strict 35-day lead-time threshold, identify single-source and long-lead-time supplier risks for ASM-ARM-101.",
+    "query_spec": {
+      "task_type": "supplier_ecn_risk",
+      "item_id": "ASM-ARM-101",
+      "long_lead_time_days": 35
+    },
+    "ground_truth": {
+      "risk_item_ids": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "risk_supplier_ids": ["SUP-003", "SUP-004"],
+      "single_source_items": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "long_lead_items": ["PRT-SRV-BUS01"],
+      "related_ecn_ids": []
+    }
+  },
+  {
+    "id": "Q30",
+    "category": "supplier_ecn_risk",
+    "actor_role": "public",
+    "question": "Identify all visible supplier risks (>=28 days or single-source) and related ECNs in the impact graph of rotary joint ASM-ARM-JNT.",
+    "query_spec": {
+      "task_type": "supplier_ecn_risk",
+      "item_id": "ASM-ARM-JNT",
+      "long_lead_time_days": 28
+    },
+    "ground_truth": {
+      "risk_item_ids": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "risk_supplier_ids": ["SUP-003", "SUP-004"],
+      "single_source_items": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "long_lead_items": ["PRT-MCU-CTRL", "PRT-SRV-BUS01"],
+      "related_ecn_ids": ["ECN-2026-002"]
+    }
+  }
+]

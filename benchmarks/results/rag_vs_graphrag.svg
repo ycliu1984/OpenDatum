@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510" role="img" aria-label="OpenDatum Naive Chunk-RAG vs GraphRAG Benchmark">
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+  </style>
+  <rect x="1" y="1" width="958" height="508" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="34" y="38" fill="#f8fafc" font-size="19" font-weight="700">OpenDatum PLM Benchmark: Naive Chunk-RAG vs. OpenDatum GraphRAG</text>
+  <text x="34" y="59" fill="#94a3b8" font-size="12">30-Question Sanitized Robotics PLM Golden Suite (5 Categories x 6Q, Top-5 TF-IDF Baseline, 100% Offline)</text>
+  <rect x="592" y="24" width="12" height="12" rx="2" fill="#f59e0b"/>
+  <text x="610" y="34" fill="#e2e8f0" font-size="11.5" font-weight="600">Naive Chunk-RAG (Top-5)</text>
+  <rect x="780" y="24" width="12" height="12" rx="2" fill="#0ea5e9"/>
+  <text x="798" y="34" fill="#e2e8f0" font-size="11.5" font-weight="600">OpenDatum GraphRAG</text>
+  <line x1="34" y1="76" x2="926" y2="76" stroke="#1e293b" stroke-width="1"/>
+  <line x1="78" y1="352.0" x2="915" y2="352.0" stroke="#334155" stroke-width="1"/>
+  <text x="66" y="356.0" text-anchor="end" fill="#94a3b8" font-size="11" font-family="ui-monospace,Consolas,monospace">0%</text>
+  <line x1="78" y1="292.0" x2="915" y2="292.0" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="296.0" text-anchor="end" fill="#94a3b8" font-size="11" font-family="ui-monospace,Consolas,monospace">25%</text>
+  <line x1="78" y1="232.0" x2="915" y2="232.0" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="236.0" text-anchor="end" fill="#94a3b8" font-size="11" font-family="ui-monospace,Consolas,monospace">50%</text>
+  <line x1="78" y1="172.0" x2="915" y2="172.0" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="176.0" text-anchor="end" fill="#94a3b8" font-size="11" font-family="ui-monospace,Consolas,monospace">75%</text>
+  <line x1="78" y1="112.0" x2="915" y2="112.0" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="116.0" text-anchor="end" fill="#94a3b8" font-size="11" font-family="ui-monospace,Consolas,monospace">100%</text>
+  <rect x="119.6" y="285.0" width="56.0" height="67.0" rx="4" fill="#f59e0b" opacity="0.92"/>
+  <text x="147.6" y="278.0" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700" font-family="ui-monospace,Consolas,monospace">27.9%</text>
+  <rect x="189.6" y="112.0" width="56.0" height="240.0" rx="4" fill="#0ea5e9"/>
+  <text x="217.6" y="105.0" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="700" font-family="ui-monospace,Consolas,monospace">100.0%</text>
+  <text x="182.6" y="374" text-anchor="middle" fill="#f1f5f9" font-size="12.5" font-weight="600">Multi-Hop Recall</text>
+  <text x="182.6" y="390" text-anchor="middle" fill="#94a3b8" font-size="10.5">(higher is better)</text>
+  <rect x="328.9" y="328.0" width="56.0" height="24.0" rx="4" fill="#f59e0b" opacity="0.92"/>
+  <text x="356.9" y="321.0" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700" font-family="ui-monospace,Consolas,monospace">10.0%</text>
+  <rect x="398.9" y="112.0" width="56.0" height="240.0" rx="4" fill="#0ea5e9"/>
+  <text x="426.9" y="105.0" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="700" font-family="ui-monospace,Consolas,monospace">100.0%</text>
+  <text x="391.9" y="374" text-anchor="middle" fill="#f1f5f9" font-size="12.5" font-weight="600">Exact Accuracy</text>
+  <text x="391.9" y="390" text-anchor="middle" fill="#94a3b8" font-size="10.5">(higher is better)</text>
+  <rect x="538.1" y="160.0" width="56.0" height="192.0" rx="4" fill="#f59e0b" opacity="0.92"/>
+  <text x="566.1" y="153.0" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700" font-family="ui-monospace,Consolas,monospace">80.0%</text>
+  <rect x="608.1" y="112.0" width="56.0" height="240.0" rx="4" fill="#0ea5e9"/>
+  <text x="636.1" y="105.0" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="700" font-family="ui-monospace,Consolas,monospace">100.0%</text>
+  <text x="601.1" y="374" text-anchor="middle" fill="#f1f5f9" font-size="12.5" font-weight="600">ACL Compliance</text>
+  <text x="601.1" y="390" text-anchor="middle" fill="#94a3b8" font-size="10.5">(higher is better)</text>
+  <rect x="747.4" y="224.0" width="56.0" height="128.0" rx="4" fill="#ef4444" opacity="0.92"/>
+  <text x="775.4" y="217.0" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700" font-family="ui-monospace,Consolas,monospace">53.3%</text>
+  <rect x="817.4" y="350.0" width="56.0" height="2.0" rx="4" fill="#10b981"/>
+  <text x="845.4" y="343.0" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="700" font-family="ui-monospace,Consolas,monospace">0.0%</text>
+  <text x="810.4" y="374" text-anchor="middle" fill="#f1f5f9" font-size="12.5" font-weight="600">Hallucination / Violation</text>
+  <text x="810.4" y="390" text-anchor="middle" fill="#94a3b8" font-size="10.5">(lower is better)</text>
+  <text x="34" y="405" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.8">PER-CATEGORY EXACT ACCURACY BREAKDOWN</text>
+  <rect x="34.0" y="416" width="168.8" height="64" rx="6" fill="#162238" stroke="#263856" stroke-width="1"/>
+  <text x="44.0" y="436" fill="#cbd5e1" font-size="11" font-weight="600">Multi-Hop Where-Used</text>
+  <text x="44.0" y="458" fill="#fbbf24" font-size="11.5" font-family="ui-monospace,Consolas,monospace">RAG 0.0%</text>
+  <text x="192.8" y="458" text-anchor="end" fill="#38bdf8" font-size="11.5" font-weight="700" font-family="ui-monospace,Consolas,monospace">Graph 100.0%</text>
+  <text x="44.0" y="472" fill="#64748b" font-size="9.5" font-family="ui-monospace,Consolas,monospace">Exact Accuracy (6Q)</text>
+  <rect x="214.8" y="416" width="168.8" height="64" rx="6" fill="#162238" stroke="#263856" stroke-width="1"/>
+  <text x="224.8" y="436" fill="#cbd5e1" font-size="11" font-weight="600">Cost &amp; Qty Rollup</text>
+  <text x="224.8" y="458" fill="#fbbf24" font-size="11.5" font-family="ui-monospace,Consolas,monospace">RAG 0.0%</text>
+  <text x="373.6" y="458" text-anchor="end" fill="#38bdf8" font-size="11.5" font-weight="700" font-family="ui-monospace,Consolas,monospace">Graph 100.0%</text>
+  <text x="224.8" y="472" fill="#64748b" font-size="9.5" font-family="ui-monospace,Consolas,monospace">Exact Accuracy (6Q)</text>
+  <rect x="395.6" y="416" width="168.8" height="64" rx="6" fill="#162238" stroke="#263856" stroke-width="1"/>
+  <text x="405.6" y="436" fill="#cbd5e1" font-size="11" font-weight="600">PIN &amp; Revision Rules</text>
+  <text x="405.6" y="458" fill="#fbbf24" font-size="11.5" font-family="ui-monospace,Consolas,monospace">RAG 50.0%</text>
+  <text x="554.4" y="458" text-anchor="end" fill="#38bdf8" font-size="11.5" font-weight="700" font-family="ui-monospace,Consolas,monospace">Graph 100.0%</text>
+  <text x="405.6" y="472" fill="#64748b" font-size="9.5" font-family="ui-monospace,Consolas,monospace">Exact Accuracy (6Q)</text>
+  <rect x="576.4" y="416" width="168.8" height="64" rx="6" fill="#162238" stroke="#263856" stroke-width="1"/>
+  <text x="586.4" y="436" fill="#cbd5e1" font-size="11" font-weight="600">ACL Ghost Safety</text>
+  <text x="586.4" y="458" fill="#fbbf24" font-size="11.5" font-family="ui-monospace,Consolas,monospace">RAG 0.0%</text>
+  <text x="735.2" y="458" text-anchor="end" fill="#38bdf8" font-size="11.5" font-weight="700" font-family="ui-monospace,Consolas,monospace">Graph 100.0%</text>
+  <text x="586.4" y="472" fill="#64748b" font-size="9.5" font-family="ui-monospace,Consolas,monospace">Exact Accuracy (6Q)</text>
+  <rect x="757.2" y="416" width="168.8" height="64" rx="6" fill="#162238" stroke="#263856" stroke-width="1"/>
+  <text x="767.2" y="436" fill="#cbd5e1" font-size="11" font-weight="600">Supplier &amp; ECN Risk</text>
+  <text x="767.2" y="458" fill="#fbbf24" font-size="11.5" font-family="ui-monospace,Consolas,monospace">RAG 0.0%</text>
+  <text x="916.0" y="458" text-anchor="end" fill="#38bdf8" font-size="11.5" font-weight="700" font-family="ui-monospace,Consolas,monospace">Graph 100.0%</text>
+  <text x="767.2" y="472" fill="#64748b" font-size="9.5" font-family="ui-monospace,Consolas,monospace">Exact Accuracy (6Q)</text>
+</svg>
