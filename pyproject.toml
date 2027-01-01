@@ -58,9 +58,8 @@ dev = [
     "types-PyYAML>=6.0.12",
 ]
 
-# Uncomment in Phase 1 once packages/core/cli.py is implemented:
-# [project.scripts]
-# opendatum = "opendatum.cli:app"
+[project.scripts]
+opendatum = "opendatum.cli:main"
 
 [tool.setuptools]
 package-dir = { "opendatum" = "packages/core" }
@@ -69,6 +68,8 @@ packages = [
     "opendatum.blueprint",
     "opendatum.bom",
     "opendatum.cache",
+    "opendatum.graphrag",
+    "opendatum.reporting",
     "opendatum.review",
 ]
 
@@ -91,7 +92,7 @@ ignore_missing_imports = true
 
 # C-extension modules without (complete) type stubs.
 [[tool.mypy.overrides]]
-module = ["fitz", "fitz.*", "pymupdf", "pymupdf.*", "cv2", "cv2.*"]
+module = ["pymupdf", "pymupdf.*", "cv2", "cv2.*"]
 ignore_missing_imports = true
 
 [tool.ruff.lint.isort]
