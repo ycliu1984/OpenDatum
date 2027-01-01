@@ -1,5 +1,6 @@
 """Deterministic EBOM-to-MBOM transformation, non-destructive re-sync, and routing drafter."""
 
+from .report import render_mbom_sync_report_html
 from .routing import draft_routing_and_op_bom
 from .schema import (
     VALID_ITEM_CATEGORIES,
@@ -26,5 +27,6 @@ __all__ = [
     "VALID_ORIGINS",
     "draft_routing_and_op_bom",
     "flatten_ebom_to_mbom",
+    "render_mbom_sync_report_html",
     "sync_ebom_to_mbom",
 ]

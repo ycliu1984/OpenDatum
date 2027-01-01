@@ -1,0 +1,256 @@
+{
+  "root_part_number": "ASM-EXO-100",
+  "view_name": "MBOM-PLANT-TW",
+  "mfg_part_map": {
+    "PRT-STR-CARBON": "MFG-TW-STR-CARBON-01",
+    "ASM-EXO-HIP": "MFG-TW-EXO-HIP-01"
+  },
+  "ebom_v1": [
+    {
+      "part_number": "ASM-EXO-100",
+      "name": "OpenExo Lower-Body Exoskeleton",
+      "parent_part_number": null,
+      "quantity": 1.0,
+      "is_phantom": false,
+      "rev": "A",
+      "unit": "EA",
+      "make_or_buy": "make"
+    },
+    {
+      "part_number": "PH-EXO-LEG-KIT",
+      "name": "Leg Structural & Fastener Phantom Kit",
+      "parent_part_number": "ASM-EXO-100",
+      "quantity": 2.0,
+      "is_phantom": true,
+      "rev": "A",
+      "unit": "EA",
+      "make_or_buy": "make"
+    },
+    {
+      "part_number": "PRT-STR-CARBON",
+      "name": "Carbon Fiber Leg Strut",
+      "parent_part_number": "PH-EXO-LEG-KIT",
+      "quantity": 2.0,
+      "is_phantom": false,
+      "rev": "A",
+      "unit": "EA",
+      "make_or_buy": "make"
+    },
+    {
+      "part_number": "PRT-FST-M3X12",
+      "name": "M3x12 Socket Head Cap Screw",
+      "parent_part_number": "PH-EXO-LEG-KIT",
+      "quantity": 4.0,
+      "is_phantom": false,
+      "rev": "A",
+      "unit": "EA",
+      "make_or_buy": "buy"
+    },
+    {
+      "part_number": "ASM-EXO-HIP",
+      "name": "Hip Actuator Subassembly",
+      "parent_part_number": "ASM-EXO-100",
+      "quantity": 2.0,
+      "is_phantom": false,
+      "rev": "A",
+      "unit": "EA",
+      "make_or_buy": "make"
+    },
+    {
+      "part_number": "PRT-BRG-608ZZ",
+      "name": "608ZZ Ball Bearing",
+      "parent_part_number": "ASM-EXO-HIP",
+      "quantity": 2.0,
+      "is_phantom": false,
+      "rev": "A",
+      "unit": "EA",
+      "make_or_buy": "buy"
+    },
+    {
+      "part_number": "ASM-EXO-KNEE",
+      "name": "Knee Joint Subassembly",
+      "parent_part_number": "ASM-EXO-100",
+      "quantity": 2.0,
+      "is_phantom": false,
+      "rev": "A",
+      "unit": "EA",
+      "make_or_buy": "make"
+    },
+    {
+      "part_number": "PRT-CBL-HARN",
+      "name": "Motor Control Cable Harness",
+      "parent_part_number": "ASM-EXO-KNEE",
+      "quantity": 1.0,
+      "is_phantom": false,
+      "rev": "A",
+      "unit": "EA",
+      "make_or_buy": "buy"
+    },
+    {
+      "part_number": "ASM-CTRL-BOX",
+      "name": "Main Controller Enclosure",
+      "parent_part_number": "ASM-EXO-100",
+      "quantity": 1.0,
+      "is_phantom": false,
+      "rev": "B",
+      "unit": "EA",
+      "make_or_buy": "make"
+    },
+    {
+      "part_number": "PRT-MCU-CTRL",
+      "name": "Main Control PCB",
+      "parent_part_number": "ASM-CTRL-BOX",
+      "quantity": 1.0,
+      "is_phantom": false,
+      "rev": "B",
+      "unit": "EA",
+      "make_or_buy": "buy"
+    }
+  ],
+  "ebom_v2": [
+    {
+      "part_number": "ASM-EXO-100",
+      "name": "OpenExo Lower-Body Exoskeleton",
+      "parent_part_number": null,
+      "quantity": 1.0,
+      "is_phantom": false,
+      "rev": "B",
+      "unit": "EA",
+      "make_or_buy": "make"
+    },
+    {
+      "part_number": "PH-EXO-LEG-KIT",
+      "name": "Leg Structural & Fastener Phantom Kit",
+      "parent_part_number": "ASM-EXO-100",
+      "quantity": 2.0,
+      "is_phantom": true,
+      "rev": "B",
+      "unit": "EA",
+      "make_or_buy": "make"
+    },
+    {
+      "part_number": "PRT-STR-CARBON",
+      "name": "Carbon Fiber Leg Strut",
+      "parent_part_number": "PH-EXO-LEG-KIT",
+      "quantity": 2.0,
+      "is_phantom": false,
+      "rev": "A",
+      "unit": "EA",
+      "make_or_buy": "make"
+    },
+    {
+      "part_number": "PRT-FST-M3X12",
+      "name": "M3x12 Socket Head Cap Screw",
+      "parent_part_number": "PH-EXO-LEG-KIT",
+      "quantity": 6.0,
+      "is_phantom": false,
+      "rev": "B",
+      "unit": "EA",
+      "make_or_buy": "buy"
+    },
+    {
+      "part_number": "ASM-EXO-HIP",
+      "name": "Hip Actuator Subassembly",
+      "parent_part_number": "ASM-EXO-100",
+      "quantity": 2.0,
+      "is_phantom": false,
+      "rev": "A",
+      "unit": "EA",
+      "make_or_buy": "make"
+    },
+    {
+      "part_number": "PRT-BRG-608ZZ",
+      "name": "608ZZ Ball Bearing",
+      "parent_part_number": "ASM-EXO-HIP",
+      "quantity": 2.0,
+      "is_phantom": false,
+      "rev": "A",
+      "unit": "EA",
+      "make_or_buy": "buy"
+    },
+    {
+      "part_number": "ASM-EXO-KNEE",
+      "name": "Knee Joint Subassembly",
+      "parent_part_number": "ASM-EXO-100",
+      "quantity": 2.0,
+      "is_phantom": false,
+      "rev": "B",
+      "unit": "EA",
+      "make_or_buy": "make"
+    },
+    {
+      "part_number": "PRT-CBL-HARN-SHLD",
+      "name": "Shielded Motor Control Cable Harness",
+      "parent_part_number": "ASM-EXO-KNEE",
+      "quantity": 1.0,
+      "is_phantom": false,
+      "rev": "A",
+      "unit": "EA",
+      "make_or_buy": "buy"
+    },
+    {
+      "part_number": "ASM-CTRL-BOX",
+      "name": "Main Controller Enclosure",
+      "parent_part_number": "ASM-EXO-100",
+      "quantity": 1.0,
+      "is_phantom": false,
+      "rev": "B",
+      "unit": "EA",
+      "make_or_buy": "make"
+    },
+    {
+      "part_number": "PRT-MCU-CTRL",
+      "name": "Main Control PCB",
+      "parent_part_number": "ASM-CTRL-BOX",
+      "quantity": 1.0,
+      "is_phantom": false,
+      "rev": "B",
+      "unit": "EA",
+      "make_or_buy": "buy"
+    }
+  ],
+  "manufacturing_items": [
+    {
+      "mbom_item_id": "MFG:TOOL-CARBON-LAYUP-01",
+      "mfg_part_number": "TOOL-CARBON-LAYUP-01",
+      "source_ebom_part_number": null,
+      "name": "Carbon Strut Autoclave Layup Mold",
+      "parent_mfg_part_number": "MFG-TW-STR-CARBON-01",
+      "quantity": 1.0,
+      "origin": "manufacturing",
+      "item_category": "tooling",
+      "operation_code": "OP10",
+      "flattened_from": [],
+      "locked_by_mfg": true,
+      "notes": "Inspect mold release coating every 25 cycles"
+    },
+    {
+      "mbom_item_id": "MFG:FIX-HIP-ALIGN-JIG-01",
+      "mfg_part_number": "FIX-HIP-ALIGN-JIG-01",
+      "source_ebom_part_number": null,
+      "name": "Hip Actuator Coaxial Alignment Fixture",
+      "parent_mfg_part_number": "MFG-TW-EXO-HIP-01",
+      "quantity": 1.0,
+      "origin": "manufacturing",
+      "item_category": "fixture",
+      "operation_code": "OP20",
+      "flattened_from": [],
+      "locked_by_mfg": true,
+      "notes": "Zero-calibrate dial indicator prior to sub-assembly"
+    },
+    {
+      "mbom_item_id": "MFG:FIX-FINAL-TORQUE-GAUGE",
+      "mfg_part_number": "FIX-FINAL-TORQUE-GAUGE",
+      "source_ebom_part_number": null,
+      "name": "Final Assembly QA Torque Verification Jig",
+      "parent_mfg_part_number": "ASM-EXO-100",
+      "quantity": 1.0,
+      "origin": "manufacturing",
+      "item_category": "fixture",
+      "operation_code": "OP40",
+      "flattened_from": [],
+      "locked_by_mfg": true,
+      "notes": "Verify M3 fasteners at 1.4 Nm during QA sign-off"
+    }
+  ]
+}
