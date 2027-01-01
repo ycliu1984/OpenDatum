@@ -98,3 +98,46 @@ class SyncDiffReport:
     flattened_phantoms: list[str] = field(default_factory=list)
     preserved_mfg_items: list[str] = field(default_factory=list)
     orphaned_operation_links: list[str] = field(default_factory=list)
+
+
+@dataclass(slots=True)
+class ProcessPlan:
+    """Alternative manufacturing process plan / routing for an MBOM part."""
+
+    plan_id: str
+    mbom_part_number: str
+    plan_name: str
+    config_tags: list[str]
+    priority: int
+    is_active: bool = True
+    operations: list[RoutingOperation] = field(default_factory=list)
+    notes: str = ""
+
+
+@dataclass(slots=True)
+class RoutingCandidate:
+    """Evaluated candidate process plan for a work order dispatch decision."""
+
+    plan_id: str
+    plan_name: str
+    priority: int
+    matched_tags: list[str]
+    missing_required_tags: list[str]
+    match_score: float
+    eligible: bool
+    reason: str
+
+
+@dataclass(slots=True)
+class DispatchRoutingDecision:
+    """Dispatch routing recommendation and optional manual override audit record."""
+
+    work_order_id: str
+    mbom_part_number: str
+    requested_tags: list[str]
+    selected_plan_id: str
+    recommended_plan_id: str
+    is_manual_override: bool
+    override_reason: str = ""
+    override_by: str | None = None
+    candidates: list[RoutingCandidate] = field(default_factory=list)
