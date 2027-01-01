@@ -1,0 +1,49 @@
+[
+  {
+    "ecn_id": "ECN-2026-001",
+    "date": "2026-04-12",
+    "title": "Upgrade MCU Control PCBA to Rev B for CAN-FD EMI Compliance",
+    "target_part_id": "PRT-MCU-CTRL",
+    "from_rev": "A",
+    "to_rev": "B",
+    "status": "Implemented",
+    "reason": "Failed radiated emission margin at 120MHz during joint load testing.",
+    "unit_cost_delta_usd": 4.5,
+    "affected_top_assemblies": [
+      "ASM-ARM-101",
+      "ASM-EXO-100"
+    ],
+    "disposition": "Use-as-is for prototype; mandatory cut-in for production lots."
+  },
+  {
+    "ecn_id": "ECN-2026-002",
+    "date": "2026-07-03",
+    "title": "Increase Rotary Joint Fastener Count from 4 to 6 for Peak Torque",
+    "target_part_id": "ASM-ARM-JNT",
+    "from_rev": "A",
+    "to_rev": "B",
+    "status": "Implemented",
+    "reason": "Prevent flange slip under 2.5x emergency stop deceleration.",
+    "unit_cost_delta_usd": 0.24,
+    "affected_top_assemblies": [
+      "ASM-ARM-101"
+    ],
+    "disposition": "Rework existing stock with upgraded flange plate."
+  },
+  {
+    "ecn_id": "ECN-2026-003",
+    "date": "2026-10-19",
+    "title": "Evaluate Dual-Source Alternative for 608ZZ Bearing",
+    "target_part_id": "PRT-BRG-608ZZ",
+    "from_rev": "A",
+    "to_rev": "A",
+    "status": "Open",
+    "reason": "High Where-Used blast radius across 4 sub-assemblies in 2 product lines.",
+    "unit_cost_delta_usd": -0.15,
+    "affected_top_assemblies": [
+      "ASM-ARM-101",
+      "ASM-EXO-100"
+    ],
+    "disposition": "Pending endurance validation before approval."
+  }
+]

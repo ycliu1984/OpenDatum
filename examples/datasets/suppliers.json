@@ -1,0 +1,38 @@
+[
+  {
+    "supplier_id": "SUP-001",
+    "name": "Apex Precision Machining Co.",
+    "region": "TW",
+    "lead_time_days": 14,
+    "moq": 10,
+    "risk_tier": "low",
+    "is_single_source": false
+  },
+  {
+    "supplier_id": "SUP-002",
+    "name": "Nordic Standard Fasteners & Bearings AB",
+    "region": "EU",
+    "lead_time_days": 7,
+    "moq": 100,
+    "risk_tier": "low",
+    "is_single_source": false
+  },
+  {
+    "supplier_id": "SUP-003",
+    "name": "Kuroda Motion Dynamics KK",
+    "region": "JP",
+    "lead_time_days": 42,
+    "moq": 25,
+    "risk_tier": "high",
+    "is_single_source": true
+  },
+  {
+    "supplier_id": "SUP-004",
+    "name": "Cascade Embedded Systems Inc.",
+    "region": "US",
+    "lead_time_days": 28,
+    "moq": 20,
+    "risk_tier": "medium",
+    "is_single_source": true
+  }
+]

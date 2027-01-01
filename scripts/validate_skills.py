@@ -112,7 +112,8 @@ def _validate_frontmatter(
     desc = meta.get("description")
     if not isinstance(desc, str) or not desc.strip():
         errors.append(
-            "Missing or invalid required frontmatter field: 'description' (must be non-empty string)."
+            "Missing or invalid required frontmatter field: 'description' "
+            "(must be non-empty string)."
         )
     else:
         if len(desc) > MAX_DESC_LEN:
