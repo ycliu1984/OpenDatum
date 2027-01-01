@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict
 import html
+import json
 from pathlib import Path
 
-from .schema import MBOMView, SyncDiffReport
+from .schema import DispatchRoutingDecision, MBOMView, ProcessPlan, SyncDiffReport
 
 
 def _esc(value: object) -> str:
@@ -14,6 +16,12 @@ def _esc(value: object) -> str:
 
 def _format_qty(qty: float) -> str:
     return f"{qty:g}"
+
+
+def _safe_json_for_script(payload: object) -> str:
+    """Serialize payload to JSON safe for inline <script> embedding."""
+    raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
+    return raw.replace("</", "<\\/")
 
 
 def _render_tag_list(values: list[str], badge_class: str, empty_text: str = "None") -> str:
@@ -53,16 +61,308 @@ def _render_sync_diff_panel(sync_diff: SyncDiffReport) -> str:
     </section>"""
 
 
+def _render_process_plan_panel(
+    routing_decision: DispatchRoutingDecision,
+    process_plans: list[ProcessPlan] | None,
+) -> tuple[str, str]:
+    """Render the interactive Process Plan Recommendation & Backup Switch panel and inline JS."""
+    plans_by_id: dict[str, ProcessPlan] = {
+        plan.plan_id: plan for plan in (process_plans or [])
+    }
+
+    candidate_rows: list[str] = []
+    for cand in routing_decision.candidates:
+        is_selected = cand.plan_id == routing_decision.selected_plan_id
+        is_recommended = cand.plan_id == routing_decision.recommended_plan_id
+        row_cls = "row-selected" if is_selected else ""
+
+        elig_badge = (
+            '<span class="badge badge-added">ELIGIBLE</span>'
+            if cand.eligible
+            else '<span class="badge badge-removed">INELIGIBLE</span>'
+        )
+        rec_tag = (
+            ' <span class="badge badge-op">RECOMMENDED</span>' if is_recommended else ""
+        )
+
+        if cand.eligible:
+            btn_label = "Selected" if is_selected else "Switch to Backup"
+            disabled_attr = " disabled" if is_selected else ""
+            action_html = (
+                f'<button type="button" class="btn-switch" '
+                f'data-plan-id="{_esc(cand.plan_id)}"{disabled_attr}>'
+                f"{_esc(btn_label)}</button>"
+            )
+        else:
+            action_html = '<span class="muted">Ineligible</span>'
+
+        candidate_rows.append(
+            f"""
+            <tr data-candidate-plan="{_esc(cand.plan_id)}" class="{row_cls}">
+              <td><code>{_esc(cand.plan_id)}</code>{rec_tag}</td>
+              <td>{_esc(cand.plan_name)}</td>
+              <td class="num">{cand.priority}</td>
+              <td>{_render_tag_list(cand.matched_tags, "badge-updated", empty_text="—")}</td>
+              <td>{_render_tag_list(cand.missing_required_tags, "badge-removed", empty_text="—")}</td>
+              <td class="num">{cand.match_score * 100:.0f}%</td>
+              <td>{elig_badge}<div class="sub-meta">{_esc(cand.reason)}</div></td>
+              <td>{action_html}</td>
+            </tr>"""
+        )
+
+    selected_plan = plans_by_id.get(routing_decision.selected_plan_id)
+    preview_rows: list[str] = []
+    if selected_plan and selected_plan.operations:
+        for op in selected_plan.operations:
+            preview_rows.append(
+                f"""
+                <tr>
+                  <td class="num">{op.sequence}</td>
+                  <td><span class="badge badge-op">{_esc(op.op_code)}</span></td>
+                  <td>{_esc(op.op_name)}</td>
+                  <td><code>{_esc(op.work_center)}</code></td>
+                  <td>{_render_tag_list(op.consumed_part_numbers, "badge-consumed", empty_text="—")}</td>
+                  <td>{_render_tag_list(op.assigned_fixtures, "badge-cat-fixture", empty_text="—")}</td>
+                  <td class="num">{op.estimated_minutes:.1f} min</td>
+                </tr>"""
+            )
+    else:
+        preview_rows.append(
+            '<tr><td colspan="7" class="muted">No operation breakdown provided for selected plan.</td></tr>'
+        )
+
+    banner_cls = "override-banner" if routing_decision.is_manual_override else "override-banner hidden"
+    operator_text = routing_decision.override_by or "operator"
+    reason_text = routing_decision.override_reason or "Manual override applied"
+    selected_badge_cls = (
+        "badge-locked" if routing_decision.is_manual_override else "badge-op"
+    )
+    restore_disabled = "" if routing_decision.is_manual_override else " disabled"
+
+    panel_html = f"""
+    <section id="process-plan-panel" class="panel">
+      <div class="plan-panel-head">
+        <h2>Process Plan Recommendation &amp; Backup Switch</h2>
+        <button type="button" id="restore-recommended-btn" class="btn-restore"{restore_disabled}>
+          Restore Recommended
+        </button>
+      </div>
+
+      <div class="dispatch-meta">
+        <span>Work Order: <code>{_esc(routing_decision.work_order_id)}</code></span>
+        <span>MBOM Part: <code>{_esc(routing_decision.mbom_part_number)}</code></span>
+        <span>Recommended: <span id="recommended-plan-badge" class="badge badge-op">{_esc(routing_decision.recommended_plan_id)}</span></span>
+        <span>Selected: <span id="selected-plan-badge" class="badge {selected_badge_cls}">{_esc(routing_decision.selected_plan_id)}</span></span>
+      </div>
+
+      <div class="dispatch-tags">
+        <span class="sub-label">Requested Tags:</span>
+        {_render_tag_list(routing_decision.requested_tags, "badge-origin-ebom", empty_text="None")}
+      </div>
+
+      <div id="manual-override-banner" class="{banner_cls}">
+        <strong>MANUAL OVERRIDE ACTIVE</strong>
+        <span>Operator: <code id="override-operator">{_esc(operator_text)}</code></span>
+        <span>Reason: <span id="override-reason">{_esc(reason_text)}</span></span>
+      </div>
+
+      <table id="routing-candidates-table">
+        <thead>
+          <tr>
+            <th>Plan ID</th>
+            <th>Plan Name</th>
+            <th class="num">Priority</th>
+            <th>Matched Tags</th>
+            <th>Missing Required Tags</th>
+            <th class="num">Match Score</th>
+            <th>Eligibility &amp; Reason</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {"".join(candidate_rows)}
+        </tbody>
+      </table>
+
+      <div id="selected-plan-ops-preview" class="ops-preview">
+        <h3>Selected Plan Operations Preview (<code id="preview-plan-id">{_esc(routing_decision.selected_plan_id)}</code>)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th class="num">Seq</th>
+              <th>Op Code</th>
+              <th>Operation Name</th>
+              <th>Work Center</th>
+              <th>Consumed Parts</th>
+              <th>Assigned Fixtures</th>
+              <th class="num">Est. Minutes</th>
+            </tr>
+          </thead>
+          <tbody id="selected-plan-ops-tbody">
+            {"".join(preview_rows)}
+          </tbody>
+        </table>
+      </div>
+    </section>"""
+
+    decision_json = _safe_json_for_script(asdict(routing_decision))
+    plans_json = _safe_json_for_script([asdict(p) for p in (process_plans or [])])
+
+    inline_script = f"""
+  <script id="opendatum-routing-decision-data" type="application/json">{decision_json}</script>
+  <script id="opendatum-process-plans-data" type="application/json">{plans_json}</script>
+  <script>
+    (function () {{
+      const decisionEl = document.getElementById("opendatum-routing-decision-data");
+      const plansEl = document.getElementById("opendatum-process-plans-data");
+      if (!decisionEl || !plansEl) return;
+
+      const decision = JSON.parse(decisionEl.textContent);
+      const plans = JSON.parse(plansEl.textContent);
+      const plansById = new Map(plans.map((p) => [p.plan_id, p]));
+
+      const selectedBadge = document.getElementById("selected-plan-badge");
+      const overrideBanner = document.getElementById("manual-override-banner");
+      const operatorEl = document.getElementById("override-operator");
+      const reasonEl = document.getElementById("override-reason");
+      const restoreBtn = document.getElementById("restore-recommended-btn");
+      const previewPlanIdEl = document.getElementById("preview-plan-id");
+      const previewTbody = document.getElementById("selected-plan-ops-tbody");
+
+      function createBadge(text, cls) {{
+        const span = document.createElement("span");
+        span.className = "badge " + cls;
+        span.textContent = text;
+        return span;
+      }}
+
+      function renderBadgeCell(td, items, cls) {{
+        if (!items || items.length === 0) {{
+          const empty = document.createElement("span");
+          empty.className = "muted";
+          empty.textContent = "\\u2014";
+          td.appendChild(empty);
+          return;
+        }}
+        const wrap = document.createElement("div");
+        wrap.className = "tag-wrap";
+        for (const item of items) {{
+          wrap.appendChild(createBadge(String(item), cls));
+        }}
+        td.appendChild(wrap);
+      }}
+
+      function renderOpsPreview(planId) {{
+        previewPlanIdEl.textContent = planId;
+        previewTbody.textContent = "";
+        const plan = plansById.get(planId);
+        const ops = plan && Array.isArray(plan.operations) ? plan.operations : [];
+        if (ops.length === 0) {{
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 7;
+          td.className = "muted";
+          td.textContent = "No operation breakdown provided for selected plan.";
+          tr.appendChild(td);
+          previewTbody.appendChild(tr);
+          return;
+        }}
+        for (const op of ops) {{
+          const tr = document.createElement("tr");
+
+          const tdSeq = document.createElement("td");
+          tdSeq.className = "num";
+          tdSeq.textContent = String(op.sequence);
+          tr.appendChild(tdSeq);
+
+          const tdCode = document.createElement("td");
+          tdCode.appendChild(createBadge(String(op.op_code), "badge-op"));
+          tr.appendChild(tdCode);
+
+          const tdName = document.createElement("td");
+          tdName.textContent = String(op.op_name);
+          tr.appendChild(tdName);
+
+          const tdWc = document.createElement("td");
+          const codeEl = document.createElement("code");
+          codeEl.textContent = String(op.work_center);
+          tdWc.appendChild(codeEl);
+          tr.appendChild(tdWc);
+
+          const tdConsumed = document.createElement("td");
+          renderBadgeCell(tdConsumed, op.consumed_part_numbers, "badge-consumed");
+          tr.appendChild(tdConsumed);
+
+          const tdFixtures = document.createElement("td");
+          renderBadgeCell(tdFixtures, op.assigned_fixtures, "badge-cat-fixture");
+          tr.appendChild(tdFixtures);
+
+          const tdMin = document.createElement("td");
+          tdMin.className = "num";
+          tdMin.textContent = Number(op.estimated_minutes || 0).toFixed(1) + " min";
+          tr.appendChild(tdMin);
+
+          previewTbody.appendChild(tr);
+        }}
+      }}
+
+      function applySelection(planId, operator, reason) {{
+        const isOverride = planId !== decision.recommended_plan_id;
+        selectedBadge.textContent = planId;
+        selectedBadge.className = "badge " + (isOverride ? "badge-locked" : "badge-op");
+        restoreBtn.disabled = !isOverride;
+
+        if (isOverride) {{
+          overrideBanner.classList.remove("hidden");
+          operatorEl.textContent = operator || decision.override_by || "interactive-operator";
+          reasonEl.textContent = reason || "Switched to backup plan in report UI";
+        }} else {{
+          overrideBanner.classList.add("hidden");
+        }}
+
+        document.querySelectorAll("#routing-candidates-table tbody tr[data-candidate-plan]").forEach((row) => {{
+          const rowPlanId = row.dataset.candidatePlan;
+          const active = rowPlanId === planId;
+          row.classList.toggle("row-selected", active);
+          const btn = row.querySelector("button.btn-switch");
+          if (btn) {{
+            btn.disabled = active;
+            btn.textContent = active ? "Selected" : "Switch to Backup";
+          }}
+        }});
+
+        renderOpsPreview(planId);
+      }}
+
+      document.querySelectorAll("#routing-candidates-table button.btn-switch").forEach((btn) => {{
+        btn.addEventListener("click", () => {{
+          const targetPlanId = btn.dataset.planId;
+          if (!targetPlanId) return;
+          applySelection(targetPlanId, "interactive-operator", "Manual backup switch in HTML report");
+        }});
+      }});
+
+      restoreBtn.addEventListener("click", () => {{
+        applySelection(decision.recommended_plan_id, "", "");
+      }});
+    }})();
+  </script>"""
+
+    return panel_html, inline_script
+
+
 def render_mbom_sync_report_html(
     mbom_view: MBOMView,
     output_html_path: Path,
     sync_diff: SyncDiffReport | None = None,
     title: str = "OpenDatum EBOM-to-MBOM Sync & Routing Report",
+    routing_decision: DispatchRoutingDecision | None = None,
+    process_plans: list[ProcessPlan] | None = None,
 ) -> Path:
     """Render a 100% offline self-contained single-file HTML report for an MBOMView.
 
-    Uses inline CSS only with zero external CDN dependencies and escapes all
-    dynamic fields safely.
+    Uses inline CSS (and inline vanilla JS when `routing_decision` is provided)
+    with zero external CDN dependencies and escapes all dynamic fields safely.
     """
     dst_html = Path(output_html_path)
 
@@ -156,6 +456,13 @@ def render_mbom_sync_report_html(
         )
 
     diff_panel_html = _render_sync_diff_panel(sync_diff) if sync_diff is not None else ""
+    if routing_decision is not None:
+        process_plan_panel_html, inline_script_html = _render_process_plan_panel(
+            routing_decision,
+            process_plans,
+        )
+    else:
+        process_plan_panel_html, inline_script_html = "", ""
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -250,6 +557,11 @@ def render_mbom_sync_report_html(
       font-size: 16px;
       color: #f8fafc;
     }}
+    .panel h3 {{
+      margin: 16px 0 10px 0;
+      font-size: 14px;
+      color: #f8fafc;
+    }}
     table {{
       width: 100%;
       border-collapse: collapse;
@@ -271,6 +583,9 @@ def render_mbom_sync_report_html(
     tbody tr:hover {{
       background: rgba(56, 189, 248, 0.06);
     }}
+    tbody tr.row-selected {{
+      background: rgba(56, 189, 248, 0.14);
+    }}
     .num {{
       text-align: right;
       font-variant-numeric: tabular-nums;
@@ -285,7 +600,13 @@ def render_mbom_sync_report_html(
       color: var(--muted);
       margin-top: 3px;
     }}
+    .sub-label {{
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 8px;
+    }}
     .muted {{ color: var(--muted); }}
+    .hidden {{ display: none !important; }}
     .tag-wrap {{
       display: flex;
       flex-wrap: wrap;
@@ -335,6 +656,61 @@ def render_mbom_sync_report_html(
       font-weight: 600;
       color: #f8fafc;
     }}
+    .plan-panel-head {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }}
+    .plan-panel-head h2 {{
+      margin: 0;
+    }}
+    .dispatch-meta {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      color: var(--muted);
+    }}
+    .dispatch-tags {{
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }}
+    .override-banner {{
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.5);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #fef08a;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }}
+    .btn-switch, .btn-restore {{
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }}
+    .btn-switch:hover:not(:disabled), .btn-restore:hover:not(:disabled) {{
+      background: rgba(56, 189, 248, 0.28);
+    }}
+    .btn-switch:disabled, .btn-restore:disabled {{
+      opacity: 0.5;
+      cursor: default;
+    }}
   </style>
 </head>
 <body>
@@ -373,6 +749,8 @@ def render_mbom_sync_report_html(
     </section>
 
     {diff_panel_html}
+
+    {process_plan_panel_html}
 
     <section id="mbom-items-section" class="panel">
       <h2>Manufacturing BOM Items</h2>
@@ -415,6 +793,7 @@ def render_mbom_sync_report_html(
       </table>
     </section>
   </div>
+  {inline_script_html}
 </body>
 </html>
 """

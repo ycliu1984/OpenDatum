@@ -252,5 +252,116 @@
       "locked_by_mfg": true,
       "notes": "Verify M3 fasteners at 1.4 Nm during QA sign-off"
     }
+  ],
+  "dispatch_request": {
+    "work_order_id": "WO-EXO-2026-001",
+    "requested_tags": ["plant-tw", "autoclave", "high-volume"],
+    "required_tags": ["plant-tw", "iso-13485"]
+  },
+  "process_plans": [
+    {
+      "plan_id": "PLAN-EXO-PRIMARY",
+      "mbom_part_number": "ASM-EXO-100",
+      "plan_name": "Plant-TW Automated Autoclave Line",
+      "config_tags": ["plant-tw", "iso-13485", "autoclave", "high-volume"],
+      "priority": 10,
+      "is_active": true,
+      "notes": "Primary high-throughput autoclave and automated sub-assembly line",
+      "operations": [
+        {
+          "op_code": "OP10",
+          "op_name": "Automated Autoclave Cure & CNC Trim",
+          "work_center": "WC-AUTOCLAVE-01",
+          "sequence": 10,
+          "consumed_part_numbers": ["MFG-TW-STR-CARBON-01"],
+          "assigned_fixtures": ["TOOL-CARBON-LAYUP-01"],
+          "estimated_minutes": 42.0
+        },
+        {
+          "op_code": "OP20",
+          "op_name": "Automated Sub-Assembly Cell A",
+          "work_center": "WC-SUBASM-A",
+          "sequence": 20,
+          "consumed_part_numbers": ["MFG-TW-EXO-HIP-01", "ASM-EXO-KNEE", "ASM-CTRL-BOX"],
+          "assigned_fixtures": ["FIX-HIP-ALIGN-JIG-01"],
+          "estimated_minutes": 28.0
+        },
+        {
+          "op_code": "OP30",
+          "op_name": "Final Assembly Line A",
+          "work_center": "WC-FINAL-A",
+          "sequence": 30,
+          "consumed_part_numbers": ["ASM-EXO-100", "PRT-FST-M3X12", "PRT-BRG-608ZZ", "PRT-CBL-HARN-SHLD", "PRT-MCU-CTRL"],
+          "assigned_fixtures": [],
+          "estimated_minutes": 24.0
+        },
+        {
+          "op_code": "OP40",
+          "op_name": "Automated Torque & QA Inspection",
+          "work_center": "WC-QA-AUTO",
+          "sequence": 40,
+          "consumed_part_numbers": [],
+          "assigned_fixtures": ["FIX-FINAL-TORQUE-GAUGE"],
+          "estimated_minutes": 14.0
+        }
+      ]
+    },
+    {
+      "plan_id": "PLAN-EXO-BACKUP",
+      "mbom_part_number": "ASM-EXO-100",
+      "plan_name": "Plant-TW Manual Backup Cell",
+      "config_tags": ["plant-tw", "iso-13485", "manual", "backup"],
+      "priority": 20,
+      "is_active": true,
+      "notes": "Qualified backup cell used during autoclave preventive maintenance",
+      "operations": [
+        {
+          "op_code": "OP10",
+          "op_name": "Manual Composite Layup & Batch Oven",
+          "work_center": "WC-OVEN-B",
+          "sequence": 10,
+          "consumed_part_numbers": ["MFG-TW-STR-CARBON-01"],
+          "assigned_fixtures": ["TOOL-CARBON-LAYUP-01"],
+          "estimated_minutes": 68.0
+        },
+        {
+          "op_code": "OP20",
+          "op_name": "Bench Sub-Assembly Cell B",
+          "work_center": "WC-BENCH-B",
+          "sequence": 20,
+          "consumed_part_numbers": ["MFG-TW-EXO-HIP-01", "ASM-EXO-KNEE", "ASM-CTRL-BOX"],
+          "assigned_fixtures": ["FIX-HIP-ALIGN-JIG-01"],
+          "estimated_minutes": 45.0
+        },
+        {
+          "op_code": "OP30",
+          "op_name": "Manual Final Assembly Cell B",
+          "work_center": "WC-FINAL-B",
+          "sequence": 30,
+          "consumed_part_numbers": ["ASM-EXO-100", "PRT-FST-M3X12", "PRT-BRG-608ZZ", "PRT-CBL-HARN-SHLD", "PRT-MCU-CTRL"],
+          "assigned_fixtures": [],
+          "estimated_minutes": 38.0
+        },
+        {
+          "op_code": "OP40",
+          "op_name": "Manual Torque & QA Sign-Off",
+          "work_center": "WC-QA-MAN",
+          "sequence": 40,
+          "consumed_part_numbers": [],
+          "assigned_fixtures": ["FIX-FINAL-TORQUE-GAUGE"],
+          "estimated_minutes": 20.0
+        }
+      ]
+    },
+    {
+      "plan_id": "PLAN-EXO-LEGACY",
+      "mbom_part_number": "ASM-EXO-100",
+      "plan_name": "Decommissioned Pilot Line 0",
+      "config_tags": ["plant-tw", "autoclave"],
+      "priority": 5,
+      "is_active": false,
+      "notes": "Retired prototype routing lacking ISO-13485 qualification",
+      "operations": []
+    }
   ]
 }
