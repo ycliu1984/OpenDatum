@@ -17,6 +17,7 @@ from .schema import (
     MatchType,
 )
 from .step_parser import parse_step_file, parse_step_text
+from .viewer import render_3d_ecn_viewer_html
 
 __all__ = [
     "CADConverter",
@@ -34,4 +35,5 @@ __all__ = [
     "normalize_part_number",
     "parse_step_file",
     "parse_step_text",
+    "render_3d_ecn_viewer_html",
 ]
