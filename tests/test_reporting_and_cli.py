@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
 
 import pytest
+import yaml
 from sqlalchemy.orm import sessionmaker
 
 from opendatum import cli
@@ -33,6 +35,9 @@ def _load_demo_report_script() -> Any:
     return module
 
 
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
 def _assert_strictly_offline_html(html_text: str) -> None:
     lower = html_text.lower()
     assert "<!doctype html>" in lower
@@ -40,6 +45,7 @@ def _assert_strictly_offline_html(html_text: str) -> None:
     assert "https://" not in lower
     assert "<style>" in lower
     assert "<script>" in lower
+    assert CJK_RE.search(html_text) is None, "Rendered HTML must be strictly English (no CJK)."
 
 
 def _run_cli_json(
@@ -72,25 +78,149 @@ def test_blueprint_html_report_is_offline_interactive_and_acl_safe() -> None:
     html_text = render_blueprint_html(bundle, pdf_source=TRAP_PDF, ecn_impact=impact, dpi=120)
     _assert_strictly_offline_html(html_text)
 
-    # Embedded Base64 blueprint raster + interactive SVG BBox / layer controls.
+    # Auto-Fit blueprint viewport + embedded Base64 raster + SVG BBox / layer controls.
     assert "data:image/png;base64," in html_text
+    assert 'id="canvas-scroll"' in html_text
+    assert 'data-aspect-ratio="' in html_text
+    assert "fitBlueprintToViewport" in html_text
     assert 'data-layer="bom"' in html_text
     assert 'data-layer="diff"' in html_text
     assert 'data-layer-toggle="diff"' in html_text
     assert 'data-row-key="item:PRT-BRG-608ZZ"' in html_text
     assert 'data-bbox-key="item:PRT-BRG-608ZZ"' in html_text
+    assert 'data-target-key="item:PRT-BRG-608ZZ"' in html_text
     assert "AnnotationDiffRegion" in html_text
 
-    # Lead Judgment accept + reject cards & Circuit Breaker tripped banner.
-    assert "LEAD: ACCEPT" in html_text
-    assert "LEAD: REJECT" in html_text
+    # Compact 2-tier Sticky Summary: verdict, breaker, title block spec strip, 3 English KPIs.
+    assert 'data-section="sticky-summary"' in html_text
+    assert 'class="summary-tier-1"' in html_text
+    assert 'class="summary-tier-2"' in html_text
     assert "CIRCUIT BREAKER TRIPPED" in html_text
+    assert 'class="tb-spec-strip"' in html_text
+    assert "ASM-EXO-100" in html_text
+    assert "A.1" in html_text
+    assert "MODULAR ASSISTIVE EXOSKELETON UNIT" in html_text
+    assert "N/A ASSEMBLY" in html_text
+    assert 'data-jump-tab="bom"' in html_text
+    assert 'data-jump-tab="guard"' in html_text
+    assert 'data-jump-tab="review"' in html_text
+    assert "BOM Rows" in html_text
+    assert "Guard Issues" in html_text
+    assert "Lead Accepted" in html_text
+
+    # Standard ARIA tablist with 3 compact English single-line tabs + count badges + 3 tabpanels.
+    assert 'role="tablist"' in html_text
+    assert len(re.findall(r'<button[^>]+role="tab"', html_text)) == 3
+    assert len(re.findall(r'<div[^>]+role="tabpanel"', html_text)) == 3
+    assert "BOM &amp; Title" in html_text
+    assert "Guard Checks" in html_text
+    assert "AI Review" in html_text
+    assert html_text.count('class="tab-badge"') == 3
+    assert "white-space: nowrap;" in html_text
+    assert "font-variant-numeric: tabular-nums;" in html_text
+
+    # Trap PDF has blocker/warning issues -> Guard Checks tab is selected by default.
+    assert 'id="subtab-guard" role="tab" aria-selected="true"' in html_text
+    assert 'id="subtab-bom" role="tab" aria-selected="false"' in html_text
+    assert 'id="subtab-review" role="tab" aria-selected="false"' in html_text
+
+    # Guard Checks alerts are severity-ranked with 3px left accent classes.
+    assert "sev-blocker" in html_text
+    assert "sev-warning" in html_text
+    assert "sev-info" in html_text
+    blocker_pos = html_text.index('data-severity="blocker"')
+    warning_pos = html_text.index('data-severity="warning"')
+    info_pos = html_text.index('data-severity="info"')
+    assert blocker_pos < warning_pos < info_pos
+
+    # Adversarial Review: accepted cards expanded; rejected noise & perspectives in <details>.
+    accepted_block = re.search(
+        r'data-section="lead-accepted".*?(<details class="collapse-box" '
+        r'data-collapse="rejected-findings">)',
+        html_text,
+        re.DOTALL,
+    )
+    assert accepted_block is not None
+    assert "LEAD: ACCEPT" in accepted_block.group(0)
+    assert "LEAD: REJECT" not in accepted_block.group(0)
+
+    rejected_details = re.search(
+        r'<details class="collapse-box" data-collapse="rejected-findings">(.*?)</details>',
+        html_text,
+        re.DOTALL,
+    )
+    assert rejected_details is not None
+    assert "<summary>" in rejected_details.group(1)
+    assert "LEAD: REJECT" in rejected_details.group(1)
+
+    persp_details = re.search(
+        r'<details class="collapse-box" data-collapse="perspective-details">(.*?)</details>',
+        html_text,
+        re.DOTALL,
+    )
+    assert persp_details is not None
+    assert "<summary>" in persp_details.group(1)
+    assert "Extraction Skeptic" in persp_details.group(1)
 
     # ACL Ghost placeholder enforced; restricted secrets MUST NEVER appear.
     assert "[RESTRICTED SUB-ASSEMBLY]" in html_text
     assert "COST COMPLETE = FALSE (LOCKED)" in html_text
     assert "SECRET TORQUE SENSOR PACK" not in html_text
     assert "Restricted Torque-Control Sensor Pack" not in html_text
+
+
+def test_clean_blueprint_html_defaults_to_bom_tab() -> None:
+    engine = create_db_engine("sqlite:///:memory:")
+    Base.metadata.create_all(bind=engine)
+    factory = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
+    try:
+        with factory() as session:
+            svc = BomService(session)
+            svc.import_demo_dataset()
+            session.commit()
+            bundle = cli.run_mock_demo_blueprint_verification(CLEAN_PDF, svc, dpi=120)
+    finally:
+        engine.dispose()
+
+    html_text = render_blueprint_html(bundle, pdf_source=CLEAN_PDF, dpi=120)
+    _assert_strictly_offline_html(html_text)
+    assert 'id="subtab-bom" role="tab" aria-selected="true"' in html_text
+    assert 'id="subtab-guard" role="tab" aria-selected="false"' in html_text
+    assert 'data-section="sticky-summary"' in html_text
+    assert "GREEN / PASS" in html_text
+
+
+def test_github_pages_workflow_is_valid_static_deployment() -> None:
+    workflow_path = REPO_ROOT / ".github" / "workflows" / "pages.yml"
+    raw = workflow_path.read_bytes()
+    assert not raw.startswith(b"\xef\xbb\xbf")
+    assert b"\r\n" not in raw
+
+    data = yaml.safe_load(raw.decode("utf-8"))
+    # PyYAML parses unquoted 'on:' as boolean True.
+    triggers = data.get(True) or data.get("on")
+    assert "workflow_dispatch" in triggers
+    assert triggers["push"]["branches"] == ["main"]
+    assert "examples/reports/**" in triggers["push"]["paths"]
+    assert "packages/core/reporting/**" in triggers["push"]["paths"]
+    assert ".github/workflows/pages.yml" in triggers["push"]["paths"]
+
+    assert data["permissions"] == {
+        "contents": "read",
+        "pages": "write",
+        "id-token": "write",
+    }
+    assert data["concurrency"]["group"] == "pages"
+
+    steps = data["jobs"]["deploy"]["steps"]
+    uses_list = [step.get("uses", "") for step in steps]
+    assert any(u.startswith("actions/configure-pages@") for u in uses_list)
+    assert any(u.startswith("actions/upload-pages-artifact@") for u in uses_list)
+    assert any(u.startswith("actions/deploy-pages@") for u in uses_list)
+    run_text = "\n".join(step.get("run", "") for step in steps)
+    assert "_site/index.html" in run_text
+    assert "_site/asm_exo_100_trap_report.html" in run_text
+    assert "pip install" not in run_text
 
 
 def test_bom_ecn_standalone_html_report_is_offline() -> None:

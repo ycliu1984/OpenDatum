@@ -1,0 +1,50 @@
+name: Deploy Demo Report to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "examples/reports/**"
+      - "packages/core/reporting/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Stage and deploy offline demo HTML report
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stage offline single-file report into _site
+        run: |
+          mkdir -p _site
+          cp examples/reports/asm_exo_100_trap_report.html _site/index.html
+          cp examples/reports/asm_exo_100_trap_report.html _site/asm_exo_100_trap_report.html
+          touch _site/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
