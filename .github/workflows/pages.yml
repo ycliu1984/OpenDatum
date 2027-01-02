@@ -6,7 +6,10 @@ on:
       - main
     paths:
       - "examples/reports/**"
+      - "packages/core/cad/**"
+      - "packages/core/mbom/**"
       - "packages/core/reporting/**"
+      - "scripts/build_v02_pages.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -30,11 +33,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Stage offline single-file report into _site
+      - name: Stage offline single-file reports into _site
         run: |
           mkdir -p _site
-          cp examples/reports/asm_exo_100_trap_report.html _site/index.html
+          cp examples/reports/index.html _site/index.html
           cp examples/reports/asm_exo_100_trap_report.html _site/asm_exo_100_trap_report.html
+          cp examples/reports/3d-ecn-viewer.html _site/3d-ecn-viewer.html
+          cp examples/reports/mbom-routing-report.html _site/mbom-routing-report.html
           touch _site/.nojekyll
 
       - name: Configure GitHub Pages

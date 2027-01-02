@@ -64,12 +64,19 @@ def render_3d_ecn_viewer_html(
       --ok: #22c55e;
     }}
     * {{ box-sizing: border-box; }}
-    body {{
+    html, body {{
       margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      overflow: hidden;
+    }}
+    #viewer-shell {{
       display: flex;
+      width: 100%;
       height: 100vh;
       overflow: hidden;
     }}
@@ -245,6 +252,7 @@ def render_3d_ecn_viewer_html(
   </script>
 </head>
 <body>
+  <div id="viewer-shell">
   <aside id="sidebar">
     <div class="sidebar-header">
       <h1>{safe_title}</h1>
@@ -282,6 +290,7 @@ def render_3d_ecn_viewer_html(
       <span class="legend-item"><span class="swatch swatch-orphan"></span>Orphan 3D Node</span>
     </div>
   </main>
+  </div>
 
   <script id="opendatum-glb-base64" type="application/octet-stream">{glb_b64}</script>
   <script id="opendatum-link-report" type="application/json">{report_json}</script>

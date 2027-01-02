@@ -131,9 +131,26 @@ def _render_process_plan_panel(
             '<tr><td colspan="7" class="muted">No operation breakdown provided for selected plan.</td></tr>'
         )
 
-    banner_cls = "override-banner" if routing_decision.is_manual_override else "override-banner hidden"
-    operator_text = routing_decision.override_by or "operator"
-    reason_text = routing_decision.override_reason or "Manual override applied"
+    banner_cls = (
+        "override-banner override-active"
+        if routing_decision.is_manual_override
+        else "override-banner override-standby"
+    )
+    banner_title = (
+        "MANUAL OVERRIDE ACTIVE"
+        if routing_decision.is_manual_override
+        else "AUTO-RECOMMENDED PLAN ACTIVE"
+    )
+    operator_text = (
+        routing_decision.override_by or "operator"
+        if routing_decision.is_manual_override
+        else "auto"
+    )
+    reason_text = (
+        routing_decision.override_reason or "Manual override applied"
+        if routing_decision.is_manual_override
+        else "Primary recommended process plan selected"
+    )
     selected_badge_cls = (
         "badge-locked" if routing_decision.is_manual_override else "badge-op"
     )
@@ -160,13 +177,23 @@ def _render_process_plan_panel(
         {_render_tag_list(routing_decision.requested_tags, "badge-origin-ebom", empty_text="None")}
       </div>
 
-      <div id="manual-override-banner" class="{banner_cls}">
-        <strong>MANUAL OVERRIDE ACTIVE</strong>
+      <div id="manual-override-banner" class="{banner_cls}" role="status">
+        <strong id="override-status-label">{_esc(banner_title)}</strong>
         <span>Operator: <code id="override-operator">{_esc(operator_text)}</code></span>
         <span>Reason: <span id="override-reason">{_esc(reason_text)}</span></span>
       </div>
 
-      <table id="routing-candidates-table">
+      <table id="routing-candidates-table" class="fixed-table">
+        <colgroup>
+          <col style="width:16%" />
+          <col style="width:18%" />
+          <col style="width:7%" />
+          <col style="width:13%" />
+          <col style="width:11%" />
+          <col style="width:8%" />
+          <col style="width:15%" />
+          <col style="width:12%" />
+        </colgroup>
         <thead>
           <tr>
             <th>Plan ID</th>
@@ -186,7 +213,16 @@ def _render_process_plan_panel(
 
       <div id="selected-plan-ops-preview" class="ops-preview">
         <h3>Selected Plan Operations Preview (<code id="preview-plan-id">{_esc(routing_decision.selected_plan_id)}</code>)</h3>
-        <table>
+        <table class="fixed-table">
+          <colgroup>
+            <col style="width:6%" />
+            <col style="width:9%" />
+            <col style="width:20%" />
+            <col style="width:14%" />
+            <col style="width:23%" />
+            <col style="width:18%" />
+            <col style="width:10%" />
+          </colgroup>
           <thead>
             <tr>
               <th class="num">Seq</th>
@@ -223,6 +259,7 @@ def _render_process_plan_panel(
 
       const selectedBadge = document.getElementById("selected-plan-badge");
       const overrideBanner = document.getElementById("manual-override-banner");
+      const overrideStatusLabel = document.getElementById("override-status-label");
       const operatorEl = document.getElementById("override-operator");
       const reasonEl = document.getElementById("override-reason");
       const restoreBtn = document.getElementById("restore-recommended-btn");
@@ -313,11 +350,15 @@ def _render_process_plan_panel(
         restoreBtn.disabled = !isOverride;
 
         if (isOverride) {{
-          overrideBanner.classList.remove("hidden");
+          overrideBanner.className = "override-banner override-active";
+          overrideStatusLabel.textContent = "MANUAL OVERRIDE ACTIVE";
           operatorEl.textContent = operator || decision.override_by || "interactive-operator";
           reasonEl.textContent = reason || "Switched to backup plan in report UI";
         }} else {{
-          overrideBanner.classList.add("hidden");
+          overrideBanner.className = "override-banner override-standby";
+          overrideStatusLabel.textContent = "AUTO-RECOMMENDED PLAN ACTIVE";
+          operatorEl.textContent = "auto";
+          reasonEl.textContent = "Primary recommended process plan selected";
         }}
 
         document.querySelectorAll("#routing-candidates-table tbody tr[data-candidate-plan]").forEach((row) => {{
@@ -481,9 +522,12 @@ def render_mbom_sync_report_html(
       --accent: #38bdf8;
     }}
     * {{ box-sizing: border-box; }}
+    html {{
+      scrollbar-gutter: stable;
+    }}
     body {{
       margin: 0;
-      padding: 24px;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -492,6 +536,7 @@ def render_mbom_sync_report_html(
     .container {{
       max-width: 1280px;
       margin: 0 auto;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -682,17 +727,39 @@ def render_mbom_sync_report_html(
       margin-bottom: 12px;
     }}
     .override-banner {{
-      background: rgba(234, 179, 8, 0.14);
-      border: 1px solid rgba(234, 179, 8, 0.5);
       border-radius: 8px;
       padding: 10px 14px;
       margin-bottom: 12px;
+      min-height: 44px;
       font-size: 12px;
-      color: #fef08a;
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
       align-items: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }}
+    .override-banner.override-active {{
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.5);
+      color: #fef08a;
+    }}
+    .override-banner.override-standby {{
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      color: var(--muted);
+    }}
+    .override-banner.override-standby strong {{
+      color: #86efac;
+    }}
+    .fixed-table {{
+      table-layout: fixed;
+      width: 100%;
+    }}
+    .fixed-table th, .fixed-table td {{
+      overflow-wrap: break-word;
+    }}
+    .ops-preview {{
+      min-height: 290px;
     }}
     .btn-switch, .btn-restore {{
       background: rgba(56, 189, 248, 0.16);
@@ -703,6 +770,11 @@ def render_mbom_sync_report_html(
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+    }}
+    .btn-switch {{
+      min-width: 122px;
     }}
     .btn-switch:hover:not(:disabled), .btn-restore:hover:not(:disabled) {{
       background: rgba(56, 189, 248, 0.28);
